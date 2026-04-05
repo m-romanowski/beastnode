@@ -1,0 +1,55 @@
+name: CMake
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default
+            build_dir: build
+            ssl: "OFF"
+          - name: ssl
+            build_dir: build-ssl
+            ssl: "ON"
+
+    name: ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libssl-dev python3-pip
+          python3 -m pip install --user cmakelint
+
+      - name: Configure
+        run: >
+          cmake -S . -B ${{ matrix.build_dir }} -G Ninja
+          -DBEASTNODE_ENABLE_SSL=${{ matrix.ssl }}
+
+      - name: Lint CMake
+        run: cmake --build ${{ matrix.build_dir }} --target lint-cmake
+
+      - name: Build
+        run: cmake --build ${{ matrix.build_dir }}
+
+      - name: Test
+        run: ctest --test-dir ${{ matrix.build_dir }} --output-on-failure
+
+      - name: Install
+        run: cmake --install ${{ matrix.build_dir }} --prefix ${{ github.workspace }}/install/${{ matrix.name }}
+
+      - name: Configure package consumer
+        run: >
+          cmake -S tests/package-consumer -B consumer-${{ matrix.name }} -G Ninja
+          -DCMAKE_PREFIX_PATH=${{ github.workspace }}/install/${{ matrix.name }}
+
+      - name: Build package consumer
+        run: cmake --build consumer-${{ matrix.name }}

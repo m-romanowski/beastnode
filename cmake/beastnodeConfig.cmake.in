@@ -1,0 +1,26 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Threads REQUIRED)
+
+set(BEASTNODE_ENABLE_SSL "@BEASTNODE_ENABLE_SSL@")
+
+if(BEASTNODE_ENABLE_SSL)
+    find_dependency(OpenSSL REQUIRED)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/beastnodeTargets.cmake")
+
+set_property(TARGET beastnode::beastnode APPEND PROPERTY
+    INTERFACE_LINK_LIBRARIES
+        Threads::Threads
+)
+
+if(BEASTNODE_ENABLE_SSL)
+    set_property(TARGET beastnode::beastnode APPEND PROPERTY
+        INTERFACE_LINK_LIBRARIES
+            OpenSSL::SSL
+            OpenSSL::Crypto
+    )
+endif()

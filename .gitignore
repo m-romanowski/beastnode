@@ -1,0 +1,17 @@
+# QT
+*.pro
+*.pro.user
+
+# App cache
+!src/*
+build/
+build-*/
+cmake-build-*/
+package/
+*.o
+logs
+*.log
+
+# Other
+.DS_Store
+.idea/

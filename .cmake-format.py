@@ -1,0 +1,10 @@
+line_width = 120
+tab_size = 4
+max_subgroups_hwrap = 2
+max_pargs_hwrap = 3
+max_rows_cmdline = 2
+dangle_parens = True
+separate_ctrl_name_with_space = False
+separate_fn_name_with_space = False
+command_case = "canonical"
+keyword_case = "unchanged"
