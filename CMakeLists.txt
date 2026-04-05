@@ -48,7 +48,10 @@ set(
 find_program(BEASTNODE_CMAKELINT_EXECUTABLE NAMES cmakelint)
 find_program(BEASTNODE_CMAKE_FORMAT_EXECUTABLE NAMES cmake-format)
 
-if(NOT BEASTNODE_BOOST_SOURCE_DIR AND EXISTS "${CMAKE_SOURCE_DIR}/build/_deps/boost-src/CMakeLists.txt")
+if(
+    NOT BEASTNODE_BOOST_SOURCE_DIR
+    AND EXISTS "${CMAKE_SOURCE_DIR}/build/_deps/boost-src/CMakeLists.txt"
+)
     set(BEASTNODE_BOOST_SOURCE_DIR "${CMAKE_SOURCE_DIR}/build/_deps/boost-src")
 endif()
 
@@ -61,7 +64,7 @@ if(BEASTNODE_CMAKELINT_EXECUTABLE)
         lint-cmake
         COMMAND
             "${BEASTNODE_CMAKELINT_EXECUTABLE}"
-            --config-files
+            --config
             "${CMAKE_SOURCE_DIR}/.cmakelintrc"
             ${BEASTNODE_CMAKE_FILES}
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
@@ -73,7 +76,8 @@ else()
         lint-cmake
         COMMAND
             "${CMAKE_COMMAND}" -E echo
-            "cmakelint not found. Install cmakelint to run the lint-cmake target."
+            "cmakelint not found. Install cmakelint to run the "
+            "lint-cmake target."
         COMMAND "${CMAKE_COMMAND}" -E false
         COMMENT "cmakelint is required for the lint-cmake target"
         VERBATIM
@@ -98,19 +102,20 @@ else()
         format-cmake
         COMMAND
             "${CMAKE_COMMAND}" -E echo
-            "cmake-format not found. Install cmake-format to run the format-cmake target."
+            "cmake-format not found. Install cmake-format to run the "
+            "format-cmake target."
         COMMAND "${CMAKE_COMMAND}" -E false
         COMMENT "cmake-format is required for the format-cmake target"
         VERBATIM
     )
 endif()
 
-FetchContent_Declare(
+fetchcontent_declare(
     boost
     URL "${BEASTNODE_BOOST_ARCHIVE_URL}"
     DOWNLOAD_EXTRACT_TIMESTAMP ON
 )
-FetchContent_MakeAvailable(boost)
+fetchcontent_makeavailable(boost)
 
 add_library(beastnode STATIC
     src/main/client/beastnodehttpclient.cpp
@@ -142,7 +147,12 @@ target_link_libraries(beastnode
 if(BEASTNODE_ENABLE_SSL)
     target_compile_definitions(beastnode PUBLIC BEASTNODE_ENABLE_SSL=1)
     find_package(OpenSSL REQUIRED)
-    target_link_libraries(beastnode PUBLIC $<BUILD_INTERFACE:OpenSSL::SSL> $<BUILD_INTERFACE:OpenSSL::Crypto>)
+    target_link_libraries(
+        beastnode
+        PUBLIC
+            $<BUILD_INTERFACE:OpenSSL::SSL>
+            $<BUILD_INTERFACE:OpenSSL::Crypto>
+    )
 else()
     target_compile_definitions(beastnode PUBLIC BEASTNODE_ENABLE_SSL=0)
 endif()
@@ -154,54 +164,120 @@ if(BEASTNODE_BUILD_SAMPLES)
 
     add_executable(beastnode_sample_client_http samples/client-http/main.cpp)
     target_compile_features(beastnode_sample_client_http PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_sample_client_http PRIVATE beastnode::beastnode)
+    target_link_libraries(
+        beastnode_sample_client_http
+        PRIVATE beastnode::beastnode
+    )
 
-    add_executable(beastnode_sample_client_websocket samples/client-websocket/main.cpp)
-    target_compile_features(beastnode_sample_client_websocket PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_sample_client_websocket PRIVATE beastnode::beastnode)
+    add_executable(
+        beastnode_sample_client_websocket
+        samples/client-websocket/main.cpp
+    )
+    target_compile_features(
+        beastnode_sample_client_websocket
+        PRIVATE cxx_std_17
+    )
+    target_link_libraries(
+        beastnode_sample_client_websocket
+        PRIVATE beastnode::beastnode
+    )
 
     if(BEASTNODE_ENABLE_SSL)
-        add_executable(beastnode_sample_server_ssl samples/server-ssl/main.cpp)
+        add_executable(
+            beastnode_sample_server_ssl
+            samples/server-ssl/main.cpp
+        )
         target_compile_features(beastnode_sample_server_ssl PRIVATE cxx_std_17)
-        target_link_libraries(beastnode_sample_server_ssl PRIVATE beastnode::beastnode)
+        target_link_libraries(
+            beastnode_sample_server_ssl
+            PRIVATE beastnode::beastnode
+        )
 
         add_executable(beastnode_sample_client_ssl samples/client-ssl/main.cpp)
         target_compile_features(beastnode_sample_client_ssl PRIVATE cxx_std_17)
-        target_link_libraries(beastnode_sample_client_ssl PRIVATE beastnode::beastnode)
+        target_link_libraries(
+            beastnode_sample_client_ssl
+            PRIVATE beastnode::beastnode
+        )
     endif()
 endif()
 
 if(BUILD_TESTING)
     add_executable(beastnode_httpresponse_test tests/httpresponse_test.cpp)
     target_compile_features(beastnode_httpresponse_test PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_httpresponse_test PRIVATE beastnode::beastnode)
-    add_test(NAME beastnode_httpresponse_test COMMAND beastnode_httpresponse_test)
+    target_link_libraries(
+        beastnode_httpresponse_test
+        PRIVATE beastnode::beastnode
+    )
+    add_test(
+        NAME beastnode_httpresponse_test
+        COMMAND beastnode_httpresponse_test
+    )
 
     add_executable(beastnode_server_e2e_test tests/server_e2e_test.cpp)
     target_compile_features(beastnode_server_e2e_test PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_server_e2e_test PRIVATE beastnode::beastnode)
-    add_test(NAME beastnode_server_e2e_test COMMAND beastnode_server_e2e_test)
+    target_link_libraries(
+        beastnode_server_e2e_test
+        PRIVATE beastnode::beastnode
+    )
+    add_test(
+        NAME beastnode_server_e2e_test
+        COMMAND beastnode_server_e2e_test
+    )
 
     add_executable(beastnode_http_client_test tests/http_client_test.cpp)
     target_compile_features(beastnode_http_client_test PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_http_client_test PRIVATE beastnode::beastnode)
-    add_test(NAME beastnode_http_client_test COMMAND beastnode_http_client_test)
+    target_link_libraries(
+        beastnode_http_client_test
+        PRIVATE beastnode::beastnode
+    )
+    add_test(
+        NAME beastnode_http_client_test
+        COMMAND beastnode_http_client_test
+    )
 
-    add_executable(beastnode_websocket_client_test tests/websocket_client_test.cpp)
+    add_executable(
+        beastnode_websocket_client_test
+        tests/websocket_client_test.cpp
+    )
     target_compile_features(beastnode_websocket_client_test PRIVATE cxx_std_17)
-    target_link_libraries(beastnode_websocket_client_test PRIVATE beastnode::beastnode)
-    add_test(NAME beastnode_websocket_client_test COMMAND beastnode_websocket_client_test)
+    target_link_libraries(
+        beastnode_websocket_client_test
+        PRIVATE beastnode::beastnode
+    )
+    add_test(
+        NAME beastnode_websocket_client_test
+        COMMAND beastnode_websocket_client_test
+    )
 
     if(BEASTNODE_ENABLE_SSL)
         add_executable(beastnode_client_ssl_test tests/client_ssl_test.cpp)
         target_compile_features(beastnode_client_ssl_test PRIVATE cxx_std_17)
-        target_link_libraries(beastnode_client_ssl_test PRIVATE beastnode::beastnode)
-        add_test(NAME beastnode_client_ssl_test COMMAND beastnode_client_ssl_test)
+        target_link_libraries(
+            beastnode_client_ssl_test
+            PRIVATE beastnode::beastnode
+        )
+        add_test(
+            NAME beastnode_client_ssl_test
+            COMMAND beastnode_client_ssl_test
+        )
 
-        add_executable(beastnode_ssl_sample_server_test tests/ssl_sample_server_test.cpp)
-        target_compile_features(beastnode_ssl_sample_server_test PRIVATE cxx_std_17)
-        target_link_libraries(beastnode_ssl_sample_server_test PRIVATE beastnode::beastnode)
-        add_test(NAME beastnode_ssl_sample_server_test COMMAND beastnode_ssl_sample_server_test)
+        add_executable(
+            beastnode_ssl_sample_server_test
+            tests/ssl_sample_server_test.cpp
+        )
+        target_compile_features(
+            beastnode_ssl_sample_server_test
+            PRIVATE cxx_std_17
+        )
+        target_link_libraries(
+            beastnode_ssl_sample_server_test
+            PRIVATE beastnode::beastnode
+        )
+        add_test(
+            NAME beastnode_ssl_sample_server_test
+            COMMAND beastnode_ssl_sample_server_test
+        )
     endif()
 endif()
 
