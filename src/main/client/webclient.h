@@ -1,5 +1,5 @@
-#ifndef BEASTNODE_MAIN_CLIENT_BEASTNODEHTTPCLIENT_H_
-#define BEASTNODE_MAIN_CLIENT_BEASTNODEHTTPCLIENT_H_
+#ifndef BEASTNODE_MAIN_CLIENT_WEBCLIENT_H_
+#define BEASTNODE_MAIN_CLIENT_WEBCLIENT_H_
 
 #include <utility>
 #include <map>
@@ -8,7 +8,7 @@
 
 namespace beastnode
 {
-    class BeastNodeHttpClient
+    class WebClient
     {
     public:
         using RequestHeaders = std::map<std::string, std::string>;
@@ -22,7 +22,7 @@ namespace beastnode
             ResponseHeaders headers;
         };
 
-        BeastNodeHttpClient(const std::string& _host, const unsigned short _port)
+        WebClient(const std::string& _host, const unsigned short _port)
             : mHost(_host),
               mPort(_port),
               mSsl(false),
@@ -79,4 +79,4 @@ namespace beastnode
     };
 }
 
-#endif // BEASTNODE_MAIN_CLIENT_BEASTNODEHTTPCLIENT_H_
+#endif // BEASTNODE_MAIN_CLIENT_WEBCLIENT_H_

@@ -84,7 +84,7 @@ namespace
         }
 
         unsigned short mPort;
-        beastnode::BeastNodeServer mServer;
+        beastnode::WebServer mServer;
         beastnode::test::ScopedTestCertificates mCertificates;
         std::thread mThread;
     };
@@ -113,7 +113,7 @@ int main() {
         });
     });
 
-    beastnode::BeastNodeHttpClient httpClient("localhost", server.port());
+    beastnode::WebClient httpClient("localhost", server.port());
     httpClient.enableSsl();
     httpClient.loadCaCertificates(server.certificates().certificatePath());
 
@@ -125,7 +125,7 @@ int main() {
         "Expected HTTPS client GET /health to return the configured JSON payload."
     );
 
-    beastnode::BeastNodeWebSocketClient wsClient("localhost", server.port());
+    beastnode::WebSocketClient wsClient("localhost", server.port());
     wsClient.enableSsl();
     wsClient.loadCaCertificates(server.certificates().certificatePath());
 
@@ -149,7 +149,7 @@ int main() {
 
     bool wrongHostHttpFailed = false;
     try {
-        beastnode::BeastNodeHttpClient wrongHostHttpClient("127.0.0.1", server.port());
+        beastnode::WebClient wrongHostHttpClient("127.0.0.1", server.port());
         wrongHostHttpClient.enableSsl();
         wrongHostHttpClient.loadCaCertificates(server.certificates().certificatePath());
         static_cast<void>(wrongHostHttpClient.get("/health"));
@@ -160,7 +160,7 @@ int main() {
 
     bool wrongHostWsFailed = false;
     try {
-        beastnode::BeastNodeWebSocketClient wrongHostWsClient("127.0.0.1", server.port());
+        beastnode::WebSocketClient wrongHostWsClient("127.0.0.1", server.port());
         wrongHostWsClient.enableSsl();
         wrongHostWsClient.loadCaCertificates(server.certificates().certificatePath());
         wrongHostWsClient.connect("/ws");
@@ -169,7 +169,7 @@ int main() {
     }
     require(wrongHostWsFailed, "Expected WSS client hostname verification to reject a host mismatch.");
 
-    beastnode::BeastNodeHttpClient relaxedHttpClient("127.0.0.1", server.port());
+    beastnode::WebClient relaxedHttpClient("127.0.0.1", server.port());
     relaxedHttpClient.enableSsl();
     relaxedHttpClient.setVerifyPeer(false);
     const auto relaxedHttpResponse = relaxedHttpClient.get("/health");
@@ -178,7 +178,7 @@ int main() {
         "Expected HTTPS client with verification disabled to allow a local host mismatch."
     );
 
-    beastnode::BeastNodeWebSocketClient relaxedWsClient("127.0.0.1", server.port());
+    beastnode::WebSocketClient relaxedWsClient("127.0.0.1", server.port());
     relaxedWsClient.enableSsl();
     relaxedWsClient.setVerifyPeer(false);
     relaxedWsClient.connect("/ws");

@@ -2,10 +2,10 @@
 #define BEASTNODE_BEASTNODE_H_
 
 // Server import
-#include "main/server/beastnodeserver.h"
+#include "main/server/webserver.h"
 
 // Clients import
-#include "main/client/beastnodehttpclient.h"
-#include "main/client/beastnodewebsocketclient.h"
+#include "main/client/webclient.h"
+#include "main/client/websocketclient.h"
 
 #endif // BEASTNODE_BEASTNODE_H_

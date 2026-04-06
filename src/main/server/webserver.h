@@ -1,5 +1,5 @@
-#ifndef BEASTNODE_MAIN_SERVER_BEASTNODESERVER_H_
-#define BEASTNODE_MAIN_SERVER_BEASTNODESERVER_H_
+#ifndef BEASTNODE_MAIN_SERVER_WEBSERVER_H_
+#define BEASTNODE_MAIN_SERVER_WEBSERVER_H_
 
 #include "listener.h"
 #include "util/timer.h"
@@ -11,10 +11,10 @@
 
 namespace beastnode
 {
-    class BeastNodeServer
+    class WebServer
     {
     public:
-        BeastNodeServer(const std::string& _host, const unsigned short _port)
+        WebServer(const std::string& _host, const unsigned short _port)
             : mHost(_host),
               mPort(_port),
               mSsl(BEASTNODE_ENABLE_SSL),
@@ -23,7 +23,7 @@ namespace beastnode
               mEventHandler(std::make_shared<EventHandler>()) {
         }
 
-        ~BeastNodeServer() {
+        ~WebServer() {
             stop();
         }
 
@@ -222,4 +222,4 @@ namespace beastnode
     };
 }
 
-#endif // BEASTNODE_MAIN_SERVER_BEASTNODESERVER_H_
+#endif // BEASTNODE_MAIN_SERVER_WEBSERVER_H_

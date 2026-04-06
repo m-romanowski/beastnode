@@ -109,7 +109,7 @@ namespace
         }
 
         unsigned short mPort;
-        beastnode::BeastNodeServer mServer;
+        beastnode::WebServer mServer;
         beastnode::test::ScopedTestCertificates mCertificates;
         std::thread mThread;
     };

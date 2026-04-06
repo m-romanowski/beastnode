@@ -1,5 +1,5 @@
-#ifndef BEASTNODE_MAIN_CLIENT_BEASTNODEWEBSOCKETCLIENT_H_
-#define BEASTNODE_MAIN_CLIENT_BEASTNODEWEBSOCKETCLIENT_H_
+#ifndef BEASTNODE_MAIN_CLIENT_WEBSOCKETCLIENT_H_
+#define BEASTNODE_MAIN_CLIENT_WEBSOCKETCLIENT_H_
 
 #include "type/typedef.h"
 
@@ -8,13 +8,13 @@
 
 namespace beastnode
 {
-    class BeastNodeWebSocketClient
+    class WebSocketClient
     {
     public:
         class ScopedConnection
         {
         public:
-            ScopedConnection(BeastNodeWebSocketClient& _client, const std::string& _target)
+            ScopedConnection(WebSocketClient& _client, const std::string& _target)
                 : mClient(_client) {
                 mClient.connect(_target);
             }
@@ -27,11 +27,11 @@ namespace beastnode
             ScopedConnection& operator=(const ScopedConnection&) = delete;
 
         private:
-            BeastNodeWebSocketClient& mClient;
+            WebSocketClient& mClient;
         };
 
-        BeastNodeWebSocketClient(const std::string& _host, const unsigned short _port);
-        ~BeastNodeWebSocketClient();
+        WebSocketClient(const std::string& _host, const unsigned short _port);
+        ~WebSocketClient();
 
         std::string url() const {
             return mHost + ":" + std::to_string(mPort);
@@ -87,4 +87,4 @@ namespace beastnode
     };
 }
 
-#endif // BEASTNODE_MAIN_CLIENT_BEASTNODEWEBSOCKETCLIENT_H_
+#endif // BEASTNODE_MAIN_CLIENT_WEBSOCKETCLIENT_H_

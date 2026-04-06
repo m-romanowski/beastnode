@@ -25,7 +25,7 @@ int main(int argc, char** argv) {
     const std::string target = argc >= 4 ? argv[3] : "/node/test_room";
     const std::string message = argc == 5 ? argv[4] : "hello";
 
-    beastnode::BeastNodeWebSocketClient client(host, port);
+    beastnode::WebSocketClient client(host, port);
     auto connection = client.scopedConnect(target);
     client.send(message);
 

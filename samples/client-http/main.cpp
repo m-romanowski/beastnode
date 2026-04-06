@@ -23,7 +23,7 @@ int main(int argc, char** argv) {
         ? static_cast<unsigned short>(std::stoi(argv[2]))
         : 9000;
 
-    beastnode::BeastNodeHttpClient client(host, port);
+    beastnode::WebClient client(host, port);
     const auto response = client.get("/auth/basic", {
         { "Authorization", "Basic dXNlcjpwYXNzd29yZA==" }
     });

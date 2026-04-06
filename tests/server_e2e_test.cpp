@@ -1,4 +1,4 @@
-#include "main/server/beastnodeserver.h"
+#include "main/server/webserver.h"
 #include "ssl_test_support.h"
 #include "test_port_support.h"
 
@@ -88,7 +88,7 @@ namespace
         }
 
         unsigned short mPort;
-        beastnode::BeastNodeServer mServer;
+        beastnode::WebServer mServer;
 #if BEASTNODE_ENABLE_SSL
         beastnode::test::ScopedTestCertificates mCertificates;
 #endif

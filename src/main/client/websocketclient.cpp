@@ -1,4 +1,4 @@
-#include "main/client/beastnodewebsocketclient.h"
+#include "main/client/websocketclient.h"
 
 #include "main/server/beast.h"
 
@@ -36,7 +36,7 @@ namespace beastnode
     }
 #endif
 
-    class BeastNodeWebSocketClient::State
+    class WebSocketClient::State
     {
     public:
         State()
@@ -53,7 +53,7 @@ namespace beastnode
 #endif
     };
 
-    BeastNodeWebSocketClient::BeastNodeWebSocketClient(const std::string& _host, const unsigned short _port)
+    WebSocketClient::WebSocketClient(const std::string& _host, const unsigned short _port)
         : mHost(_host),
           mPort(_port),
           mSsl(false),
@@ -63,11 +63,11 @@ namespace beastnode
           mState(nullptr) {
     }
 
-    BeastNodeWebSocketClient::~BeastNodeWebSocketClient() {
+    WebSocketClient::~WebSocketClient() {
         closeNoexcept();
     }
 
-    void BeastNodeWebSocketClient::connect(const std::string& _target) {
+    void WebSocketClient::connect(const std::string& _target) {
         if (mConnected) {
             throw std::runtime_error("WebSocket client is already connected.");
         }
@@ -109,7 +109,7 @@ namespace beastnode
         mConnected = true;
     }
 
-    void BeastNodeWebSocketClient::send(const std::string& _message) {
+    void WebSocketClient::send(const std::string& _message) {
         if (!mConnected || !mState) {
             throw std::runtime_error("WebSocket client is not connected.");
         }
@@ -127,7 +127,7 @@ namespace beastnode
         }
     }
 
-    void BeastNodeWebSocketClient::send(const qbytearray_t& _message) {
+    void WebSocketClient::send(const qbytearray_t& _message) {
         if (!mConnected || !mState) {
             throw std::runtime_error("WebSocket client is not connected.");
         }
@@ -145,7 +145,7 @@ namespace beastnode
         }
     }
 
-    std::string BeastNodeWebSocketClient::receive() {
+    std::string WebSocketClient::receive() {
         if (!mConnected || !mState) {
             throw std::runtime_error("WebSocket client is not connected.");
         }
@@ -172,7 +172,7 @@ namespace beastnode
         return beast::buffers_to_string(buffer.data());
     }
 
-    qbytearray_t BeastNodeWebSocketClient::receiveBinary() {
+    qbytearray_t WebSocketClient::receiveBinary() {
         if (!mConnected || !mState) {
             throw std::runtime_error("WebSocket client is not connected.");
         }
@@ -200,7 +200,7 @@ namespace beastnode
         return qbytearray_t(responseText.begin(), responseText.end());
     }
 
-    void BeastNodeWebSocketClient::close() {
+    void WebSocketClient::close() {
         if (!mConnected || !mState) {
             return;
         }
@@ -219,11 +219,11 @@ namespace beastnode
         mState = nullptr;
     }
 
-    BeastNodeWebSocketClient::ScopedConnection BeastNodeWebSocketClient::scopedConnect(const std::string& _target) {
+    WebSocketClient::ScopedConnection WebSocketClient::scopedConnect(const std::string& _target) {
         return ScopedConnection(*this, _target);
     }
 
-    void BeastNodeWebSocketClient::closeNoexcept() noexcept {
+    void WebSocketClient::closeNoexcept() noexcept {
         if (!mConnected || !mState) {
             return;
         }

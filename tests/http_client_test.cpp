@@ -146,7 +146,7 @@ namespace
     };
 
     std::size_t countHeader(
-        const beastnode::BeastNodeHttpClient::ResponseHeaders& headers,
+        const beastnode::WebClient::ResponseHeaders& headers,
         const std::string& key,
         const std::string& value
     ) {
@@ -166,7 +166,7 @@ int main() {
             "{\"ok\":true}",
             { { "Set-Cookie", "a=1" }, { "Set-Cookie", "b=2" } }
         );
-        beastnode::BeastNodeHttpClient client("127.0.0.1", server.port());
+        beastnode::WebClient client("127.0.0.1", server.port());
         require(
             client.host() == "127.0.0.1",
             "Expected HTTP client host accessor to return the configured host."
@@ -203,7 +203,7 @@ int main() {
 
     {
         RawHttpServer server("{\"accepted\":true}");
-        beastnode::BeastNodeHttpClient client("127.0.0.1", server.port());
+        beastnode::WebClient client("127.0.0.1", server.port());
         const auto response = client.post(
             "/echo",
             "{\"hello\":\"world\"}",
@@ -231,7 +231,7 @@ int main() {
 
     {
         RawHttpServer server("{\"patched\":true}");
-        beastnode::BeastNodeHttpClient client("127.0.0.1", server.port());
+        beastnode::WebClient client("127.0.0.1", server.port());
         const auto response = client.patch("/patch", "{\"name\":\"updated\"}");
 
         require(response.status == 200, "Expected HTTP client PATCH /patch to return 200.");

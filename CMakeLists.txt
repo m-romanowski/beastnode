@@ -118,8 +118,8 @@ fetchcontent_declare(
 fetchcontent_makeavailable(boost)
 
 add_library(beastnode STATIC
-    src/main/client/beastnodehttpclient.cpp
-    src/main/client/beastnodewebsocketclient.cpp
+    src/main/client/webclient.cpp
+    src/main/client/websocketclient.cpp
 )
 add_library(beastnode::beastnode ALIAS beastnode)
 

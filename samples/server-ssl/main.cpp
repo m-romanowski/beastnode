@@ -1,5 +1,5 @@
 #include "util/macroutil.h"
-#include "main/server/beastnodeserver.h"
+#include "main/server/webserver.h"
 
 #include <iostream>
 #include <regex>
@@ -25,7 +25,7 @@ int main(int argc, char** argv) {
     const std::string privateKeyPath = argv[2];
     const std::string tmpDhPath = argc == 4 ? argv[3] : "";
 
-    beastnode::BeastNodeServer server("127.0.0.1", 9443);
+    beastnode::WebServer server("127.0.0.1", 9443);
     auto* eventHandler = server.eventHandler();
 
     if (tmpDhPath.empty()) {

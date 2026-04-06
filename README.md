@@ -8,15 +8,15 @@ native integrations.
 
 The main public umbrella header is [`src/beastnode.h`](src/beastnode.h). It includes:
 
-- `beastnode::BeastNodeServer`
-- `beastnode::BeastNodeHttpClient`
-- `beastnode::BeastNodeWebSocketClient`
+- `beastnode::WebServer`
+- `beastnode::WebClient`
+- `beastnode::WebSocketClient`
 
 Current implemented surface:
 
-- `BeastNodeServer`: HTTP/WebSocket server runtime
-- `BeastNodeHttpClient`: synchronous HTTP client with common request wrappers and optional TLS support
-- `BeastNodeWebSocketClient`: synchronous WebSocket client with text, binary, and optional TLS support
+- `WebServer`: HTTP/WebSocket server runtime
+- `WebClient`: synchronous HTTP client with common request wrappers and optional TLS support
+- `WebSocketClient`: synchronous WebSocket client with text, binary, and optional TLS support
 
 ## Project structure
 
@@ -33,7 +33,7 @@ Current implemented surface:
 
 The `samples/` directory is the current reference for using the project:
 
-- [`samples/server/main.cpp`](samples/server/main.cpp): starts `BeastNodeServer`, registers
+- [`samples/server/main.cpp`](samples/server/main.cpp): starts `WebServer`, registers
   lifecycle callbacks, handles HTTP requests, and upgrades selected routes to WebSocket sessions
 - [`samples/server-ssl/main.cpp`](samples/server-ssl/main.cpp): SSL-enabled sample server that
   loads certificate paths from command-line arguments and exposes the same HTTP and WebSocket flow
@@ -109,7 +109,7 @@ Notes:
 - Installed packages vendor the required Boost headers so downstream consumers do not need a
   separate Boost package
 - When building with `BEASTNODE_ENABLE_SSL=ON`, call
-  `BeastNodeServer::loadCertificates(certificateChain, privateKey[, tmpDh])` before `run()`
+  `WebServer::loadCertificates(certificateChain, privateKey[, tmpDh])` before `run()`
 - Local CMake tooling entry points are available through `lint-cmake` and `format-cmake`
 - CI now runs `cmakelint` against the repository CMake files in both build variants
 
@@ -189,7 +189,7 @@ Minimal HTTP client example:
 ```cpp
 #include "beastnode.h"
 
-beastnode::BeastNodeHttpClient client("127.0.0.1", 9000);
+beastnode::WebClient client("127.0.0.1", 9000);
 const auto response = client.get("/auth/basic");
 const auto created = client.post("/resource", "{\"name\":\"demo\"}", {
     { "Content-Type", "application/json" }
@@ -201,7 +201,7 @@ Minimal WebSocket client example:
 ```cpp
 #include "beastnode.h"
 
-beastnode::BeastNodeWebSocketClient client("127.0.0.1", 9000);
+beastnode::WebSocketClient client("127.0.0.1", 9000);
 auto connection = client.scopedConnect("/node/test_room");
 client.send("hello");
 const auto reply = client.receive();
@@ -212,7 +212,7 @@ Minimal SSL client setup:
 ```cpp
 #include "beastnode.h"
 
-beastnode::BeastNodeHttpClient httpsClient("127.0.0.1", 9443);
+beastnode::WebClient httpsClient("127.0.0.1", 9443);
 httpsClient.enableSsl();
 httpsClient.loadCaCertificates("certs/localhost-cert.pem");
 const auto response = httpsClient.get("/health");
@@ -221,7 +221,7 @@ const auto response = httpsClient.get("/health");
 ```cpp
 #include "beastnode.h"
 
-beastnode::BeastNodeWebSocketClient wssClient("127.0.0.1", 9443);
+beastnode::WebSocketClient wssClient("127.0.0.1", 9443);
 wssClient.enableSsl();
 wssClient.loadCaCertificates("certs/localhost-cert.pem");
 wssClient.connect("/node/test_room");
@@ -233,7 +233,7 @@ Notes:
   as `get`, `post`, `put`, `patch`, and `del`
 - The WebSocket client supports text and binary send/receive flows
 - The WebSocket client now supports RAII lifecycle helpers through `scopedConnect(...)`
-- Destroying a connected `BeastNodeWebSocketClient` now closes the connection safely
+- Destroying a connected `WebSocketClient` now closes the connection safely
 - SSL/TLS client support is available only when the library is built with `BEASTNODE_ENABLE_SSL=ON`
 - Using SSL from a non-SSL build throws a clear `logic_error`
 - TLS client verification now includes SNI and hostname verification when peer verification is

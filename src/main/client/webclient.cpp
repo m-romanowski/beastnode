@@ -1,4 +1,4 @@
-#include "main/client/beastnodehttpclient.h"
+#include "main/client/webclient.h"
 
 #include "main/server/beast.h"
 
@@ -45,7 +45,7 @@ namespace beastnode
 #endif
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::request(
+    WebClient::Response WebClient::request(
         const std::string& _method,
         const std::string& _target,
         const std::string& _body,
@@ -111,14 +111,14 @@ namespace beastnode
         return output;
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::get(
+    WebClient::Response WebClient::get(
         const std::string& _target,
         const RequestHeaders& _headers
     ) {
         return request("GET", _target, "", _headers);
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::post(
+    WebClient::Response WebClient::post(
         const std::string& _target,
         const std::string& _body,
         const RequestHeaders& _headers
@@ -126,7 +126,7 @@ namespace beastnode
         return request("POST", _target, _body, _headers);
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::put(
+    WebClient::Response WebClient::put(
         const std::string& _target,
         const std::string& _body,
         const RequestHeaders& _headers
@@ -134,7 +134,7 @@ namespace beastnode
         return request("PUT", _target, _body, _headers);
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::patch(
+    WebClient::Response WebClient::patch(
         const std::string& _target,
         const std::string& _body,
         const RequestHeaders& _headers
@@ -142,7 +142,7 @@ namespace beastnode
         return request("PATCH", _target, _body, _headers);
     }
 
-    BeastNodeHttpClient::Response BeastNodeHttpClient::del(
+    WebClient::Response WebClient::del(
         const std::string& _target,
         const RequestHeaders& _headers
     ) {

@@ -77,7 +77,7 @@ namespace
         }
 
         unsigned short mPort;
-        beastnode::BeastNodeServer mServer;
+        beastnode::WebServer mServer;
 #if BEASTNODE_ENABLE_SSL
         beastnode::test::ScopedTestCertificates mCertificates;
 #endif
@@ -106,7 +106,7 @@ int main() {
         });
     });
 
-    beastnode::BeastNodeWebSocketClient client("127.0.0.1", server.port());
+    beastnode::WebSocketClient client("127.0.0.1", server.port());
 
     require(client.host() == "127.0.0.1", "Expected WebSocket client host accessor to return the configured host.");
     require(client.port() == server.port(), "Expected WebSocket client port accessor to return the configured port.");

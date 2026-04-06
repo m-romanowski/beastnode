@@ -1,5 +1,5 @@
 #include "util/macroutil.h"
-#include "main/server/beastnodeserver.h"
+#include "main/server/webserver.h"
 
 #include <any>
 #include <iostream>
@@ -24,7 +24,7 @@ namespace
 }
 
 int main() {
-    beastnode::BeastNodeServer server("127.0.0.1", 9000);
+    beastnode::WebServer server("127.0.0.1", 9000);
     auto* eventHandler = server.eventHandler();
 
     eventHandler->onAccept.connect([](auto& _session, auto _response) {

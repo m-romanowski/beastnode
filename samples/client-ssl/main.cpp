@@ -26,7 +26,7 @@ int main(int argc, char** argv) {
     const std::string target = argc >= 5 ? argv[4] : "/node/test_room";
     const std::string message = argc == 6 ? argv[5] : "hello";
 
-    beastnode::BeastNodeHttpClient httpClient(host, port);
+    beastnode::WebClient httpClient(host, port);
     httpClient.enableSsl();
     httpClient.loadCaCertificates(certificatePath);
 
@@ -34,7 +34,7 @@ int main(int argc, char** argv) {
     std::cout << "HTTPS status: " << httpResponse.status << '\n';
     std::cout << "HTTPS body: " << httpResponse.body << '\n';
 
-    beastnode::BeastNodeWebSocketClient wsClient(host, port);
+    beastnode::WebSocketClient wsClient(host, port);
     wsClient.enableSsl();
     wsClient.loadCaCertificates(certificatePath);
     wsClient.connect(target);
